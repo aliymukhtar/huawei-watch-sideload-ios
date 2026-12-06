@@ -30,8 +30,9 @@ targets:
       properties:
         CFBundleDisplayName: HuaSideload
         CFBundleShortVersionString: "1.5.2"
-        CFBundleVersion: "13"
+        CFBundleVersion: "14"
         NSBluetoothAlwaysUsageDescription: Needed to connect to your Huawei watch over Bluetooth.
+        NSAppleMusicUsageDescription: Needed to browse your Apple Music playlists and control playback from your Huawei watch.
         # voip: the watch speaker rings the watch with a CallKit call (refused without it); audio: keeps it playing when locked
         UIBackgroundModes: [bluetooth-central, audio, voip]
         # The app's Documents folder in Finder/iTunes (PC) and the Files app: drop .bin apps and .hwt faces there (#13)
