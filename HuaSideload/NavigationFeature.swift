@@ -26,8 +26,20 @@ final class NavigationFeature: NSObject, WatchFeature, ObservableObject, CLLocat
     @Published private(set) var nextStepDistance: String = ""
     @Published private(set) var remainingDistance: String = ""
     @Published private(set) var etaText: String = ""
+    enum TravelMode: String, CaseIterable, Hashable {
+        case drive = "Drive"
+        case walk = "Walk"
+
+        var mkTransportType: MKDirectionsTransportType {
+            switch self {
+            case .drive: return .automobile
+            case .walk: return .walking
+            }
+        }
+    }
+
     @Published private(set) var zoomMeters: Double = 300
-    @Published var transportType: MKDirectionsTransportType = .automobile
+    @Published var travelMode: TravelMode = .drive
 
     private let zoomLevels: [Double] = [150, 300, 600, 1200]
     private var activeRoute: MKRoute?
@@ -168,7 +180,7 @@ final class NavigationFeature: NSObject, WatchFeature, ObservableObject, CLLocat
             req.source = MKMapItem.forCurrentLocation()
         }
         req.destination = MKMapItem(placemark: MKPlacemark(coordinate: destination))
-        req.transportType = transportType
+        req.transportType = travelMode.mkTransportType
 
         Task { @MainActor in
             do {
@@ -245,7 +257,7 @@ final class NavigationFeature: NSObject, WatchFeature, ObservableObject, CLLocat
         let remMeters = remainingDistanceMeters(from: closestIdx)
         remainingDistance = Self.formatDistance(remMeters)
 
-        let speedMps = max(userLoc.speed, transportType == .walking ? 1.3 : 8.3)
+        let speedMps = max(userLoc.speed, travelMode == .walk ? 1.3 : 8.3)
         let etaSec = remMeters / speedMps
         etaText = Date().addingTimeInterval(etaSec).formatted(date: .omitted, time: .shortened)
 
@@ -411,9 +423,9 @@ private struct NavigationSectionView: View {
                 .autocorrectionDisabled()
 
             HStack {
-                Picker("Mode", selection: $feature.transportType) {
-                    Text("Drive").tag(MKDirectionsTransportType.automobile)
-                    Text("Walk").tag(MKDirectionsTransportType.walking)
+                Picker("Mode", selection: $feature.travelMode) {
+                    Text("Drive").tag(NavigationFeature.TravelMode.drive)
+                    Text("Walk").tag(NavigationFeature.TravelMode.walk)
                 }
                 .pickerStyle(.segmented)
             }
