@@ -1,0 +1,66 @@
+<div class="root" onswipe="onSwipe">
+  <!-- Top mode tabs -->
+  <div class="topbar">
+    <div class="tab {{tab === 'nav' ? 'tab-active' : ''}}" onclick="selectNav">
+      <text class="tab-txt">NAV</text>
+    </div>
+    <div class="tab {{tab === 'music' ? 'tab-active' : ''}}" onclick="selectMusic">
+      <text class="tab-txt">MUSIC</text>
+    </div>
+  </div>
+
+  <!-- NAV MODE -->
+  <div class="panel" if="{{tab === 'nav'}}">
+    <div class="map-box">
+      <canvas ref="mapA" class="map-canvas" if="{{canvasFlip}}"></canvas>
+      <canvas ref="mapB" class="map-canvas" if="{{!canvasFlip}}"></canvas>
+      <div class="map-controls">
+        <div class="mini-btn" onclick="zoomIn"><text class="mini-txt">+</text></div>
+        <div class="mini-btn" onclick="zoomOut"><text class="mini-txt">-</text></div>
+        <div class="mini-btn" onclick="toggleFont"><text class="mini-txt">A</text></div>
+      </div>
+      <text class="zoom-badge">{{zoomLabel}}</text>
+    </div>
+
+    <div class="nav-card">
+      <div class="nav-row">
+        <text class="arrow">{{maneuverArrow}}</text>
+        <text class="step-dist {{largeText ? 'txt-lg' : ''}}">{{navDist}}</text>
+      </div>
+      <text class="instruction {{largeText ? 'txt-lg' : ''}}">{{navInstruction}}</text>
+      <div class="eta-row">
+        <text class="eta-txt">{{navRem}}</text>
+        <text class="eta-txt">{{navEta}}</text>
+      </div>
+    </div>
+  </div>
+
+  <!-- MUSIC MODE -->
+  <div class="panel" if="{{tab === 'music'}}">
+    <div class="now-card">
+      <text class="song-title">{{songTitle}}</text>
+      <text class="song-artist">{{songArtist}}</text>
+      <div class="ctrl-row">
+        <div class="ctrl-btn" onclick="musicPrev"><text class="ctrl-txt">&lt;&lt;</text></div>
+        <div class="ctrl-btn ctrl-main" onclick="musicToggle"><text class="ctrl-txt">{{playing ? '||' : '>'}}</text></div>
+        <div class="ctrl-btn" onclick="musicNext"><text class="ctrl-txt">&gt;&gt;</text></div>
+      </div>
+    </div>
+
+    <div class="pl-header">
+      <text class="pl-title">Playlists ({{plTotal}})</text>
+      <div class="pl-nav">
+        <div class="mini-btn" onclick="prevPage"><text class="mini-txt">&lt;</text></div>
+        <div class="mini-btn" onclick="reloadPlaylists"><text class="mini-txt">R</text></div>
+        <div class="mini-btn" onclick="nextPage"><text class="mini-txt">&gt;</text></div>
+      </div>
+    </div>
+
+    <div class="pl-list">
+      <div class="pl-item" for="{{playlists}}" onclick="pickPlaylist($item.i)">
+        <text class="pl-name">{{$item.n}}</text>
+        <text class="pl-cnt">{{$item.c}}</text>
+      </div>
+    </div>
+  </div>
+</div>
